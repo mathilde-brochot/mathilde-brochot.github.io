@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathilde Brochot — Artiste Peintre</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Raleway:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --deep-night: #0e0c1a;
+    --midnight-blue: #141230;
+    --violet-dark: #1a1535;
+    --blue-deep: #1e2a6e;
+    --blue-electric: #3a5fc8;
+    --blue-light: #5d8fd4;
+    --blue-shimmer: #7eb4e8;
+    --gold: #c8882a;
+    --gold-light: #e0aa4a;
+    --gold-bright: #f0c060;
+    --copper: #b06820;
+    --white-soft: #e8e4f0;
+    --white-dim: rgba(232,228,240,0.7);
+    --font-display: 'Cinzel', serif;
+    --font-body: 'Cormorant Garamond', serif;
+    --font-ui: 'Raleway', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep-night);
+    color: var(--white-soft);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 1.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background: rgba(14, 12, 26, 0.7);
+    border-bottom: 1px solid rgba(90, 140, 210, 0.1);
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    letter-spacing: 0.3em;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 3rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--font-ui);
+    font-weight: 200;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--white-dim);
+    text-decoration: none;
+    transition: color 0.3s ease;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--gold-light);
+    transition: width 0.3s ease;
+  }
+
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    font-family: var(--font-ui);
+    font-weight: 300;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    border: 1px solid rgba(200,136,42,0.4);
+    padding: 0.5rem 1.5rem;
+    transition: all 0.3s ease;
+  }
+
+  .nav-cta:hover {
+    background: rgba(200,136,42,0.1);
+    border-color: var(--gold-light);
+    color: var(--gold-light);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  /* Animated starburts background */
+  .hero-canvas {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 50% 50%, rgba(30,42,110,0.9) 0%, rgba(26,21,53,0.95) 50%, var(--deep-night) 100%);
+  }
+
+  /* Radial rays effect inspired by the painting */
+  .hero-rays {
+    position: absolute;
+    inset: 0;
+    background:
+      conic-gradient(from 0deg at 50% 50%,
+        transparent 0deg,
+        rgba(94,143,212,0.04) 2deg,
+        transparent 4deg,
+        rgba(200,136,42,0.06) 6deg,
+        transparent 8deg,
+        rgba(94,143,212,0.03) 11deg,
+        transparent 14deg,
+        rgba(126,180,232,0.05) 17deg,
+        transparent 20deg,
+        rgba(200,136,42,0.04) 24deg,
+        transparent 28deg,
+        rgba(94,143,212,0.06) 32deg,
+        transparent 36deg,
+        rgba(240,192,96,0.05) 40deg,
+        transparent 45deg,
+        rgba(94,143,212,0.04) 50deg,
+        transparent 55deg,
+        rgba(200,136,42,0.03) 60deg,
+        transparent 65deg,
+        rgba(126,180,232,0.05) 70deg,
+        transparent 76deg,
+        rgba(200,136,42,0.06) 82deg,
+        transparent 88deg,
+        rgba(94,143,212,0.04) 95deg,
+        transparent 100deg,
+        rgba(240,192,96,0.04) 106deg,
+        transparent 112deg,
+        rgba(94,143,212,0.05) 119deg,
+        transparent 126deg,
+        rgba(200,136,42,0.03) 133deg,
+        transparent 140deg,
+        rgba(126,180,232,0.06) 148deg,
+        transparent 156deg,
+        rgba(200,136,42,0.04) 164deg,
+        transparent 172deg,
+        rgba(94,143,212,0.05) 180deg,
+        transparent 188deg,
+        rgba(240,192,96,0.03) 196deg,
+        transparent 204deg,
+        rgba(94,143,212,0.06) 212deg,
+        transparent 220deg,
+        rgba(200,136,42,0.05) 228deg,
+        transparent 236deg,
+        rgba(126,180,232,0.04) 244deg,
+        transparent 252deg,
+        rgba(200,136,42,0.06) 260deg,
+        transparent 268deg,
+        rgba(94,143,212,0.04) 276deg,
+        transparent 284deg,
+        rgba(240,192,96,0.05) 292deg,
+        transparent 300deg,
+        rgba(94,143,212,0.03) 308deg,
+        transparent 316deg,
+        rgba(200,136,42,0.06) 324deg,
+        transparent 332deg,
+        rgba(126,180,232,0.05) 340deg,
+        transparent 348deg,
+        rgba(200,136,42,0.04) 354deg,
+        transparent 360deg
+      );
+    animation: slowSpin 60s linear infinite;
+  }
+
+  @keyframes slowSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* Gold center burst */
+  .hero-burst {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 220px;
+    height: 220px;
+    background: radial-gradient(circle, rgba(240,192,96,0.5) 0%, rgba(200,136,42,0.25) 25%, rgba(176,104,32,0.1) 50%, transparent 70%);
+    border-radius: 50%;
+    animation: pulse 4s ease-in-out infinite;
+  }
+
+  .hero-burst-inner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    background: radial-gradient(circle, rgba(255,220,120,0.9) 0%, rgba(240,192,96,0.6) 40%, transparent 70%);
+    border-radius: 50%;
+    animation: pulse 2.5s ease-in-out infinite reverse;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+    50% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
+  }
+
+  /* Blue shimmer ring */
+  .hero-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    border: 1px solid rgba(94,143,212,0.15);
+    box-shadow: 0 0 60px rgba(58,95,200,0.1), inset 0 0 60px rgba(58,95,200,0.05);
+    animation: ringPulse 6s ease-in-out infinite;
+  }
+
+  @keyframes ringPulse {
+    0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 2rem;
+    animation: fadeUp 1.5s ease forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-ui);
+    font-weight: 200;
+    font-size: 0.7rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    animation: fadeUp 1.5s ease 0.2s both;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 400;
+    line-height: 0.9;
+    letter-spacing: 0.05em;
+    color: var(--white-soft);
+    margin-bottom: 0.5rem;
+    animation: fadeUp 1.5s ease 0.4s both;
+  }
+
+  .hero-title em {
+    display: block;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--blue-shimmer);
+    font-size: 0.65em;
+    letter-spacing: 0.12em;
+  }
+
+  .hero-subtitle {
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: clamp(1rem, 2vw, 1.4rem);
+    color: var(--white-dim);
+    margin: 2rem auto;
+    max-width: 480px;
+    line-height: 1.6;
+    font-weight: 300;
+    animation: fadeUp 1.5s ease 0.6s both;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    margin-top: 3rem;
+    animation: fadeUp 1.5s ease 0.8s both;
+  }
+
+  .btn-primary {
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    font-weight: 300;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--deep-night);
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-bright));
+    padding: 1rem 2.5rem;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--gold-bright), var(--gold-light));
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .btn-primary:hover::before { opacity: 1; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(200,136,42,0.4); }
+
+  .btn-secondary {
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    font-weight: 200;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--blue-shimmer);
+    border: 1px solid rgba(94,143,212,0.4);
+    padding: 1rem 2.5rem;
+    transition: all 0.4s ease;
+  }
+
+  .btn-secondary:hover {
+    background: rgba(58,95,200,0.1);
+    border-color: var(--blue-shimmer);
+    color: var(--white-soft);
+  }
+
+  /* Scroll indicator */
+  .scroll-hint {
+    position: absolute;
+    bottom: 3rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    animation: fadeUp 1.5s ease 1.2s both;
+  }
+
+  .scroll-hint span {
+    font-family: var(--font-ui);
+    font-weight: 200;
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: rgba(94,143,212,0.5);
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, rgba(94,143,212,0.5), transparent);
+    animation: scrollAnim 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollAnim {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* ── ANNOUNCEMENT BANNER ── */
+  .banner {
+    background: linear-gradient(90deg, var(--midnight-blue), rgba(30,42,110,0.8), var(--midnight-blue));
+    border-top: 1px solid rgba(94,143,212,0.2);
+    border-bottom: 1px solid rgba(94,143,212,0.2);
+    padding: 1rem 2rem;
+    text-align: center;
+  }
+
+  .banner a {
+    font-family: var(--font-ui);
+    font-weight: 300;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    text-decoration: none;
+  }
+
+  .banner a span {
+    color: var(--blue-shimmer);
+    margin: 0 0.5rem;
+  }
+
+  /* ── SERIES SECTION ── */
+  .section-series {
+    padding: 8rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .series-text {
+    padding-right: 2rem;
+  }
+
+  .section-label {
+    font-family: var(--font-ui);
+    font-weight: 200;
+    font-size: 0.65rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    color: var(--white-soft);
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title-italic {
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    font-weight: 300;
+    color: var(--blue-shimmer);
+    margin-bottom: 2rem;
+    display: block;
+  }
+
+  .section-body {
+    font-family: var(--font-body);
+    font-size: 1.15rem;
+    line-height: 1.9;
+    color: var(--white-dim);
+    margin-bottom: 2.5rem;
+  }
+
+  .section-body strong {
+    color: var(--gold-light);
+    font-weight: 400;
+  }
+
+  .series-visual {
+    position: relative;
+  }
+
+  .series-image-frame {
+    position: relative;
+    aspect-ratio: 1;
+    background: var(--midnight-blue);
+    overflow: hidden;
+  }
+
+  .series-image-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.8s ease;
+  }
+
+  .series-image-frame:hover img { transform: scale(1.03); }
+
+  /* Gold corner accents */
+  .series-image-frame::before,
+  .series-image-frame::after {
+    content: '';
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border-color: var(--gold);
+    border-style: solid;
+    z-index: 2;
+  }
+
+  .series-image-frame::before {
+    top: 12px;
+    left: 12px;
+    border-width: 1px 0 0 1px;
+  }
+
+  .series-image-frame::after {
+    bottom: 12px;
+    right: 12px;
+    border-width: 0 1px 1px 0;
+  }
+
+  .series-label-badge {
+    position: absolute;
+    bottom: -1.5rem;
+    right: -1.5rem;
+    background: linear-gradient(135deg, var(--gold), var(--copper));
+    color: var(--deep-night);
+    padding: 1rem 1.5rem;
+    font-family: var(--font-ui);
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    font-weight: 400;
+    z-index: 5;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(94,143,212,0.3), rgba(200,136,42,0.3), rgba(94,143,212,0.3), transparent);
+    margin: 0 4rem;
+    width: calc(100% - 8rem);
+  }
+
+  /* ── WORKS SECTION ── */
+  .section-works {
+    padding: 8rem 4rem;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4rem;
+  }
+
+  .works-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .work-card {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--midnight-blue);
+    text-decoration: none;
+    display: block;
+  }
+
+  .work-card-image {
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .work-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .work-card:hover .work-card-image img { transform: scale(1.06); }
+
+  .work-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(14,12,26,0.9) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    display: flex;
+    align-items: flex-end;
+    padding: 2rem;
+  }
+
+  .work-card:hover .work-card-overlay { opacity: 1; }
+
+  .work-card-overlay span {
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+  }
+
+  .work-card-info {
+    padding: 1.5rem 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .work-title {
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: 1.3rem;
+    font-weight: 300;
+    color: var(--white-soft);
+  }
+
+  .work-price {
+    font-family: var(--font-ui);
+    font-weight: 300;
+    font-size: 0.85rem;
+    color: var(--gold-light);
+    letter-spacing: 0.05em;
+  }
+
+  .work-status-sold {
+    font-family: var(--font-ui);
+    font-weight: 200;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(94,143,212,0.6);
+    margin-top: 0.3rem;
+  }
+
+  /* ── MANIFESTO SECTION ── */
+  .section-manifesto {
+    padding: 10rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .manifesto-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 70% at 50% 50%, rgba(30,42,110,0.4) 0%, transparent 70%);
+  }
+
+  .manifesto-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .manifesto-quote {
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--white-soft);
+    margin-bottom: 3rem;
+  }
+
+  .manifesto-quote em {
+    color: var(--gold-light);
+    font-style: normal;
+  }
+
+  .manifesto-quote em.blue {
+    color: var(--blue-shimmer);
+    font-style: italic;
+  }
+
+  .manifesto-attr {
+    font-family: var(--font-ui);
+    font-weight: 200;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: rgba(94,143,212,0.6);
+  }
+
+  /* ── ABOUT SECTION ── */
+  .section-about {
+    padding: 8rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 8rem;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .about-portrait {
+    position: relative;
+  }
+
+  .portrait-frame {
+    position: relative;
+    aspect-ratio: 3/4;
+    background: linear-gradient(135deg, var(--blue-deep), var(--midnight-blue));
+    overflow: hidden;
+  }
+
+  .portrait-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    mix-blend-mode: luminosity;
+    opacity: 0.8;
+  }
+
+  .portrait-decoration {
+    position: absolute;
+    top: -1.5rem;
+    left: -1.5rem;
+    width: 100px;
+    height: 100px;
+    border-top: 1px solid var(--gold);
+    border-left: 1px solid var(--gold);
+  }
+
+  .portrait-decoration-2 {
+    position: absolute;
+    bottom: -1.5rem;
+    right: -1.5rem;
+    width: 100px;
+    height: 100px;
+    border-bottom: 1px solid rgba(94,143,212,0.6);
+    border-right: 1px solid rgba(94,143,212,0.6);
+  }
+
+  /* ── NEWSLETTER ── */
+  .section-newsletter {
+    padding: 8rem 4rem;
+    background: linear-gradient(180deg, transparent, rgba(30,42,110,0.15), transparent);
+    text-align: center;
+  }
+
+  .newsletter-inner {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .newsletter-icon {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    filter: sepia(100%) saturate(300%) hue-rotate(10deg);
+  }
+
+  .newsletter-input-row {
+    display: flex;
+    gap: 0;
+    margin-top: 2.5rem;
+    border: 1px solid rgba(94,143,212,0.3);
+  }
+
+  .newsletter-input-row input {
+    flex: 1;
+    background: rgba(20,18,48,0.8);
+    border: none;
+    outline: none;
+    padding: 1rem 1.5rem;
+    font-family: var(--font-ui);
+    font-weight: 200;
+    font-size: 0.85rem;
+    color: var(--white-soft);
+    letter-spacing: 0.05em;
+  }
+
+  .newsletter-input-row input::placeholder {
+    color: rgba(232,228,240,0.3);
+  }
+
+  .newsletter-input-row button {
+    background: linear-gradient(135deg, var(--gold), var(--copper));
+    border: none;
+    padding: 1rem 2rem;
+    font-family: var(--font-ui);
+    font-weight: 300;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--deep-night);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .newsletter-input-row button:hover {
+    background: linear-gradient(135deg, var(--gold-bright), var(--gold-light));
+  }
+
+  .newsletter-note {
+    font-family: var(--font-ui);
+    font-weight: 200;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: rgba(94,143,212,0.4);
+    margin-top: 1rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 4rem;
+    border-top: 1px solid rgba(94,143,212,0.1);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    letter-spacing: 0.3em;
+    color: var(--gold-light);
+    text-transform: uppercase;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    justify-content: center;
+  }
+
+  .footer-links a {
+    font-family: var(--font-ui);
+    font-weight: 200;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(232,228,240,0.3);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .footer-links a:hover { color: var(--blue-shimmer); }
+
+  .footer-copy {
+    font-family: var(--font-ui);
+    font-weight: 200;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: rgba(232,228,240,0.2);
+    text-align: right;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 2rem; }
+    .nav-links { display: none; }
+
+    .section-series, .section-about {
+      grid-template-columns: 1fr;
+      padding: 5rem 2rem;
+      gap: 3rem;
+    }
+
+    .series-label-badge { right: 0; bottom: -1rem; }
+
+    .works-grid { grid-template-columns: 1fr 1fr; }
+
+    .section-works { padding: 5rem 2rem; }
+    .section-manifesto, .section-newsletter { padding: 6rem 2rem; }
+
+    footer {
+      grid-template-columns: 1fr;
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+
+    .footer-copy { text-align: center; }
+    .footer-links { flex-wrap: wrap; }
+  }
+
+  @media (max-width: 600px) {
+    .works-grid { grid-template-columns: 1fr; }
+    .hero-ctas { flex-direction: column; align-items: center; }
+    .newsletter-input-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="#" class="nav-logo">Mathilde Brochot</a>
+  <ul class="nav-links">
+    <li><a href="#">Accueil</a></li>
+    <li><a href="#">Œuvres</a></li>
+    <li><a href="#">Qui suis-je</a></li>
+    <li><a href="#">Mes valeurs</a></li>
+    <li><a href="#">FAQ</a></li>
+  </ul>
+  <a href="#" class="nav-cta">Me contacter</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-canvas"></div>
+  <div class="hero-rays"></div>
+  <div class="hero-ring"></div>
+  <div class="hero-burst"></div>
+  <div class="hero-burst-inner"></div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Artiste Peintre · Normandie · Acrylique</p>
+    <h1 class="hero-title">
+      Mathilde<br>
+      <em>Brochot</em>
+    </h1>
+    <p class="hero-subtitle">
+      Là où l'obscurité rencontre l'éclat — des toiles abstraites qui capturent le moment où la lumière vient bousculer l'ombre.
+    </p>
+    <div class="hero-ctas">
+      <a href="https://mathilde-artistepeintre.sumupstore.com/produits" class="btn-primary">Explorer les œuvres</a>
+      <a href="https://mathilde-artistepeintre.sumupstore.com/page/quisuisje" class="btn-secondary">Mon univers</a>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Défiler</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ANNOUNCEMENT BANNER -->
+<div class="banner">
+  <a href="https://mathilde-artistepeintre.sumupstore.com/catégorie/serie-fusion">
+    <span>✦</span> Série Fusion · Plus que deux toiles disponibles <span>✦</span>
+  </a>
+</div>
+
+<!-- SERIES SECTION -->
+<section class="section-series">
+  <div class="series-text">
+    <p class="section-label">Nouvelle série</p>
+    <h2 class="section-title">Fusion</h2>
+    <span class="section-title-italic">La médaille à deux faces</span>
+    <p class="section-body">
+      Une série née d'une envie de profondeur. Dans ce travail, l'ombre n'est rien sans la lumière — <strong>l'or</strong> se fraye un chemin à travers les teintes sombres, comme une fissure qui vient tout éclairer.
+    </p>
+    <p class="section-body">
+      Trois piliers chromatiques guident chaque toile : le <strong>noir</strong>, le <strong>marron</strong> et l'<strong>or</strong>. Un rappel que même dans nos parts d'ombre, il y a toujours un éclat à trouver si on sait regarder au bon endroit.
+    </p>
+    <a href="https://mathilde-artistepeintre.sumupstore.com/catégorie/serie-fusion" class="btn-primary">Découvrir Fusion</a>
+  </div>
+  <div class="series-visual">
+    <div class="series-image-frame">
+      <img src="https://cdn.sumup.store/shops/42242628/settings/th1024/ee8e1100-0466-4efd-b182-ed09b0088836.jpeg" alt="Série Fusion — Mathilde Brochot">
+      <div class="series-label-badge">Série en cours</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WORKS SECTION -->
+<section class="section-works">
+  <div class="section-header">
+    <div>
+      <p class="section-label">Collection</p>
+      <h2 class="section-title" style="font-size: clamp(1.8rem, 3vw, 2.8rem);">Dernières œuvres</h2>
+    </div>
+    <a href="https://mathilde-artistepeintre.sumupstore.com/produits" class="btn-secondary">Voir tout</a>
+  </div>
+
+  <div class="works-grid">
+    <a href="https://mathilde-artistepeintre.sumupstore.com/article/submersion" class="work-card">
+      <div class="work-card-image">
+        <img src="https://images.sumup.com/img_30JA551N8785K94EPNB8P9AMQQ/image.png" alt="Submersion">
+        <div class="work-card-overlay"><span>Voir l'œuvre →</span></div>
+      </div>
+      <div class="work-card-info">
+        <span class="work-title">Submersion</span>
+        <span class="work-price">200 €</span>
+      </div>
+    </a>
+
+    <a href="https://mathilde-artistepeintre.sumupstore.com/article/fragments" class="work-card">
+      <div class="work-card-image">
+        <img src="https://images.sumup.com/img_33SYVQZYG391RAJF9XWP7EGAPG/image.png" alt="Fragments">
+        <div class="work-card-overlay"><span>Voir l'œuvre →</span></div>
+      </div>
+      <div class="work-card-info">
+        <span class="work-title">Fragments</span>
+        <span class="work-price">250 €</span>
+      </div>
+    </a>
+
+    <a href="https://mathilde-artistepeintre.sumupstore.com/article/confluence" class="work-card">
+      <div class="work-card-image">
+        <img src="https://images.sumup.com/img_2BGMB94HGD8WEAXC0X42C1E876/image.png" alt="Confluence">
+        <div class="work-card-overlay"><span>Voir l'œuvre →</span></div>
+      </div>
+      <div class="work-card-info">
+        <span class="work-title">Confluence</span>
+        <span class="work-price">340 €</span>
+      </div>
+      <p class="work-status-sold">Épuisée</p>
+    </a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MANIFESTO -->
+<section class="section-manifesto">
+  <div class="manifesto-bg"></div>
+  <div class="manifesto-content">
+    <p class="section-label" style="justify-content: center;">Philosophie</p>
+    <blockquote class="manifesto-quote">
+      « J'aime voir <em>l'or</em> se frayer un chemin à travers les teintes sombres, comme une <em class="blue">fissure</em> qui vient tout éclairer. »
+    </blockquote>
+    <p class="manifesto-attr">— Mathilde Brochot, artiste peintre</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT SECTION -->
+<section class="section-about">
+  <div class="about-portrait">
+    <div class="portrait-frame">
+      <img src="https://cdn.sumup.store/shops/42242628/settings/th1024/ed5a07df-537c-4682-80c5-df0e3b3fc886.png" alt="Mathilde Brochot">
+    </div>
+    <div class="portrait-decoration"></div>
+    <div class="portrait-decoration-2"></div>
+  </div>
+
+  <div class="series-text">
+    <p class="section-label">À propos</p>
+    <h2 class="section-title">Moi, c'est<br>Mathilde.</h2>
+    <p class="section-body" style="margin-top: 1.5rem;">
+      Installée en Normandie, je suis une artiste peintre passionnée par la force de l'abstrait. Mon univers tourne autour d'un contraste qui me fascine : la rencontre entre la profondeur des tons sombres et l'éclat vibrant de l'acrylique.
+    </p>
+    <p class="section-body">
+      À travers mes toiles, je cherche à capturer ce moment précis où la lumière vient bousculer l'ombre — ce point de bascule entre deux mondes.
+    </p>
+    <a href="https://mathilde-artistepeintre.sumupstore.com/page/quisuisje" class="btn-secondary">Découvrir mon histoire</a>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="section-newsletter">
+  <div class="newsletter-inner">
+    <div class="newsletter-icon">✉</div>
+    <p class="section-label" style="justify-content: center;">Newsletter</p>
+    <h2 class="section-title" style="font-size: clamp(1.8rem, 3vw, 2.5rem);">Ne rate aucune création</h2>
+    <p class="section-body" style="margin-top: 1rem;">
+      Reçois mes nouveautés en avant-première et un code promo exclusif pour la boutique.
+    </p>
+    <div class="newsletter-input-row">
+      <input type="email" placeholder="Ton adresse email...">
+      <button>S'inscrire</button>
+    </div>
+    <p class="newsletter-note">Pas de spam · Désabonnement en un clic</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Mathilde Brochot</div>
+  <ul class="footer-links">
+    <li><a href="https://mathilde-artistepeintre.sumupstore.com/contact">Contact</a></li>
+    <li><a href="https://mathilde-artistepeintre.sumupstore.com/page/conditions-generales">Conditions</a></li>
+    <li><a href="https://mathilde-artistepeintre.sumupstore.com/page/politique-en-matiere-de-protection-de-la-vie-privee">Confidentialité</a></li>
+    <li><a href="https://mathilde-artistepeintre.sumupstore.com/politique-cookies">Cookies</a></li>
+  </ul>
+  <p class="footer-copy">© 2026 Mathilde Brochot — Artiste Peintre</p>
+</footer>
+
+</body>
+</html>
